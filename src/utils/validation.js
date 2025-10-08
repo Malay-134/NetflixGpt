@@ -11,10 +11,3 @@ export const checkValidateData = (name, email, password) => {
   if (!isPasswordValid) return "Password is not valid";
   return null;
 };
-// export const checkValidateData = (name, email, password) => {
-//   if (!email?.includes("@")) return "Invalid email address.";
-//   if (!password || password.length < 6)
-//     return "Password must be at least 6 characters.";
-//   if (name !== undefined && name?.trim() === "") return "Name cannot be empty.";
-//   return null;
-// };

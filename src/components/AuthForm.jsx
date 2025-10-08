@@ -2,13 +2,24 @@ import { useRef, useState } from "react";
 import { checkValidateData } from "../utils/validation";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile,
+} from "firebase/auth";
+import { auth } from "../utils/firebase";
+import { useNavigate } from "react-router-dom";
+import NetflixNavbar from "./Navbar";
+import { useDispatch } from "react-redux";
+import { addUser } from "../slices/userSlice";
 
 const AuthForm = () => {
   const [isSignIn, setIsSignIn] = useState(true);
-
   const nameRef = useRef(null);
   const emailRef = useRef(null);
   const passwordRef = useRef(null);
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const toggleForm = () => setIsSignIn((prev) => !prev);
 
@@ -29,20 +40,72 @@ const AuthForm = () => {
       return;
     }
 
-    if (isSignIn) {
-      toast.success("Signed in successfully!");
-    } else {
-      toast.success("Account created successfully!");
-    }
+    // if (isSignIn) {
+    //   toast.success("Signed in successfully!");
+    // } else {
+    //   toast.success("Account created successfully!");
+    // }
 
-    // TODO: Add authentication logic here (Firebase / API call)
+    if (!isSignIn) {
+      //signUp logic
+      createUserWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          const user = userCredential.user;
+          updateProfile(user, {
+            displayName: name,
+            photoURL: "https://avatars.githubusercontent.com/u/173458857?v=4",
+          })
+            .then(() => {
+              const { uid, email, displayName, photoURL } = auth.currentUser;
+              dispatch(
+                addUser({
+                  uid: uid,
+                  email: email,
+                  displayName: displayName,
+                  photoURL: photoURL,
+                })
+              );
+              navigate("/browse");
+              toast.success("Account created successfully!");
+            })
+            .catch((error) => {
+              toast.error(error.message);
+            });
+        })
+        .catch((error) => {
+          const errorCode = error.code;
+          const errorMessage = error.message;
+          toast.error(errorCode + "-" + errorMessage);
+          console.log(errorCode, errorMessage);
+        });
+    } else {
+      //signIn logic
+      signInWithEmailAndPassword(auth, email, password)
+        .then((userCredential) => {
+          const user = userCredential.user;
+          // console.log(user);
+          toast.success("Signed in successfully!");
+          navigate("/browse");
+        })
+        .catch((error) => {
+          const errorCode = error.code;
+          const errorMessage = error.message;
+          console.log(error);
+          console.log(errorCode + "====" + errorMessage);
+          toast.error(
+            errorCode === "auth/invalid-credential"
+              ? "User not found"
+              : errorMessage
+          );
+        });
+    }
   };
 
   return (
     <div className="relative z-10 flex flex-col items-center">
       {/* Toast Notification */}
       <ToastContainer position="top-center" autoClose={3000} theme="dark" />
-
+      <NetflixNavbar />
       {/* Auth Form */}
       <div className="bg-black/75 px-10 py-12 rounded-md w-[380px] text-white mt-20 shadow-lg">
         <h2 className="text-3xl font-semibold mb-6 text-center">

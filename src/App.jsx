@@ -1,15 +1,16 @@
-import { useState } from 'react'
-import './App.css'
-import AuthPage from './pages/AuthPage'
+import { Provider } from "react-redux";
+import "./App.css";
+import appStore from "./utils/appStore";
+import Body from "./components/Body";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-    <AuthPage/>      
+      <Provider store={appStore}>
+        <Body />
+      </Provider>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
