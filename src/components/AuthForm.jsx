@@ -11,6 +11,7 @@ import { auth } from "../utils/firebase";
 import NetflixNavbar from "./Navbar";
 import { useDispatch } from "react-redux";
 import { addUser } from "../slices/userSlice";
+import { User_Avtar } from "../utils/constants";
 
 const AuthForm = () => {
   const [isSignIn, setIsSignIn] = useState(true);
@@ -51,7 +52,7 @@ const AuthForm = () => {
           const user = userCredential.user;
           updateProfile(user, {
             displayName: name,
-            photoURL: "https://avatars.githubusercontent.com/u/173458857?v=4",
+            photoURL: User_Avtar,
           })
             .then(() => {
               const { uid, email, displayName, photoURL } = auth.currentUser;

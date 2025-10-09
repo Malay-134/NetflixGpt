@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { useDispatch, useSelector } from "react-redux";
 import { addUser, removeUser } from "../slices/userSlice";
+import { logo } from "../utils/constants";
 
 export default function NetflixNavbar() {
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ export default function NetflixNavbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    onAuthStateChanged(auth, (user) => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
         const { uid, email, displayName, photoURL } = user;
         dispatch(
@@ -29,6 +30,7 @@ export default function NetflixNavbar() {
         navigate("/");
       }
     });
+    return () => unsubscribe;
   }, []);
 
   useEffect(() => {
@@ -43,6 +45,7 @@ export default function NetflixNavbar() {
     signOut(auth)
       .then(() => {})
       .catch((error) => {
+        console.log(error)
         navigate("/error");
       });
   };
@@ -56,7 +59,7 @@ export default function NetflixNavbar() {
         {/* Left: Netflix Logo */}
         <a href="#">
           <img
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Netflix_2015_logo.svg/960px-Netflix_2015_logo.svg.png"
+            src={logo}
             alt="Netflix Logo"
             className="h-8 w-auto"
           />
