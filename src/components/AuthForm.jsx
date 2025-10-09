@@ -8,7 +8,6 @@ import {
   updateProfile,
 } from "firebase/auth";
 import { auth } from "../utils/firebase";
-import { useNavigate } from "react-router-dom";
 import NetflixNavbar from "./Navbar";
 import { useDispatch } from "react-redux";
 import { addUser } from "../slices/userSlice";
@@ -18,7 +17,6 @@ const AuthForm = () => {
   const nameRef = useRef(null);
   const emailRef = useRef(null);
   const passwordRef = useRef(null);
-  const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const toggleForm = () => setIsSignIn((prev) => !prev);
@@ -65,7 +63,6 @@ const AuthForm = () => {
                   photoURL: photoURL,
                 })
               );
-              navigate("/browse");
               toast.success("Account created successfully!");
             })
             .catch((error) => {
@@ -85,7 +82,6 @@ const AuthForm = () => {
           const user = userCredential.user;
           // console.log(user);
           toast.success("Signed in successfully!");
-          navigate("/browse");
         })
         .catch((error) => {
           const errorCode = error.code;
