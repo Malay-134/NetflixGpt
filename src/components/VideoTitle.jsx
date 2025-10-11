@@ -34,7 +34,7 @@ const VideoTitle = ({ title, overview }) => {
         <button className="flex items-center gap-2 bg-white text-black px-6 py-2 rounded-md font-semibold hover:bg-gray-100/10 hover:text-white transition">
           <Play size={20} /> Play
         </button>
-        <button className="flex items-center gap-2 bg-gray-300/10 text-white px-6 py-2 rounded-md font-semibold hover:bg-gray-800 transition">
+        <button className="flex items-center gap-2 bg-gray-300/10 text-white px-6 py-2 rounded-md font-semibold hover:bg-gray-800/30 transition">
           <Info size={20} /> More Info
         </button>
       </div>
