@@ -1,16 +1,63 @@
-# React + Vite
+NetflixGPT
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+📌 Project Overview
 
-Currently, two official plugins are available:
+NetflixGPT is a smart movie recommendation web app inspired by Netflix.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+It integrates OpenAI GPT API to provide personalized movie suggestions.
 
-## React Compiler
+Users can explore trending movies, play trailers, and get AI-based recommendations based on their preferences.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Built with React + Redux + Firebase + Tailwind CSS for authentication, styling, and state management.
 
-## Expanding the ESLint configuration
+🚀 Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+🎬 Netflix-style UI: Fully responsive and visually similar to the official Netflix homepage.
+
+🤖 GPT-Powered Recommendations: AI suggests movies based on what you type or your interests.
+
+🔐 Firebase Authentication: Secure login/signup with email and password.
+
+📺 Autoplay Trailers: Each featured movie plays its trailer automatically.
+
+🧠 Redux Toolkit: Handles global state management for user and GPT modes.
+
+🌈 Tailwind CSS: For modern, clean, and responsive design.
+
+🔁 Switch between Home and GPT Search Mode: Toggle seamlessly between movie browsing and AI movie search.
+
+⚡ Real-time Data Fetching: Fetches movies dynamically using TMDB API (or similar).
+
+🧩 Tech Stack
+Category	Technology Used
+Frontend:	React.js, Redux Toolkit, React Router
+Backend:	Firebase (Auth + Hosting)
+Styling:	Tailwind CSS
+Icons:	Lucide React
+
+🧠 How It Works
+
+User logs in via Firebase authentication.
+
+The home page displays trending or recommended movies.
+
+User can click “GPT Search” to open the AI-powered section.
+
+GPT suggests movies based on input (e.g., “Show me sci-fi thrillers like Interstellar”).
+
+The app dynamically fetches and displays the results in Netflix-like UI.
+
+
+📷 UI Highlights
+
+🎞️ Dynamic hero section with background trailer.
+
+🧠 GPT-powered search bar with intelligent suggestions.
+
+🧑‍💻 Modern gradient buttons and transitions.
+
+
+
+🌐 Live Demo
+
+🔗 https://netflixgpt-69032.web.app/
