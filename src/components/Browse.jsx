@@ -27,7 +27,6 @@ const Browse = () => {
         </>
       )}
 
-      {/* <p>This is MainPage</p> */}
     </div>
   );
 };

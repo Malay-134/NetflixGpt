@@ -11,8 +11,9 @@ export default function NetflixNavbar() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const user = useSelector((store) => store.user);
+  const gptSwitch = useSelector((store) => store.gpt.toggleBtn);
   const [scrolled, setScrolled] = useState(false);
-
+console.log(user)
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -31,7 +32,7 @@ export default function NetflixNavbar() {
         navigate("/");
       }
     });
-    return () => unsubscribe;
+    return () => unsubscribe();
   }, []);
 
   useEffect(() => {
@@ -52,8 +53,8 @@ export default function NetflixNavbar() {
   };
 
   const handleToggle = () => {
-    dispatch(toggleGptBtn())
-  }
+    dispatch(toggleGptBtn());
+  };
 
   return (
     <header
@@ -65,11 +66,14 @@ export default function NetflixNavbar() {
         <a href="#">
           <img src={logo} alt="Netflix Logo" className="h-8 w-auto" />
         </a>
-        
+
         {user && (
           <div className="flex items-center gap-4">
-            <button onClick={handleToggle} className="bg-gradient-to-r from-purple-600 to-blue-500 text-white px-4 py-1.5 rounded-md font-medium text-sm shadow-md transition-all duration-300 hover:from-purple-700 hover:to-blue-600 hover:scale-105">
-              GPT Search
+            <button
+              onClick={handleToggle}
+              className="bg-gradient-to-r from-purple-600 to-blue-500 text-white px-4 py-1.5 rounded-md font-medium text-sm shadow-md transition-all duration-300 hover:from-purple-700 hover:to-blue-600 hover:scale-105"
+            >
+              {gptSwitch ? "Home Page" : "GPT Search"}
             </button>
 
             <img

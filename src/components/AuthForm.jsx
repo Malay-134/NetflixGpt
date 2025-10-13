@@ -88,7 +88,7 @@ const AuthForm = () => {
           const errorCode = error.code;
           const errorMessage = error.message;
           console.log(error);
-          console.log(errorCode + "====" + errorMessage);
+          console.log(errorCode + "===" + errorMessage);
           toast.error(
             errorCode === "auth/invalid-credential"
               ? "User not found"
@@ -100,10 +100,8 @@ const AuthForm = () => {
 
   return (
     <div className="relative z-10 flex flex-col items-center">
-      {/* Toast Notification */}
       <ToastContainer position="top-center" autoClose={3000} theme="dark" />
       <NetflixNavbar />
-      {/* Auth Form */}
       <div className="bg-black/75 px-10 py-12 rounded-md w-[380px] text-white mt-20 shadow-lg">
         <h2 className="text-3xl font-semibold mb-6 text-center">
           {isSignIn ? "Sign In" : "Sign Up"}
@@ -140,7 +138,6 @@ const AuthForm = () => {
           </button>
         </form>
 
-        {/* Divider + Extra options */}
         {isSignIn && (
           <>
             <div className="flex items-center my-4">
@@ -159,7 +156,6 @@ const AuthForm = () => {
           </>
         )}
 
-        {/* Toggle form */}
         <p className="mt-6 text-gray-400 text-sm text-center">
           {isSignIn ? "New to Netflix?" : "Already have an account?"}{" "}
           <span
