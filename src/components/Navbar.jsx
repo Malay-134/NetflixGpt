@@ -5,6 +5,7 @@ import { onAuthStateChanged, signOut } from "firebase/auth";
 import { useDispatch, useSelector } from "react-redux";
 import { addUser, removeUser } from "../slices/userSlice";
 import { logo } from "../utils/constants";
+import { toggleGptBtn } from "../slices/gptSlice";
 
 export default function NetflixNavbar() {
   const navigate = useNavigate();
@@ -45,10 +46,15 @@ export default function NetflixNavbar() {
     signOut(auth)
       .then(() => {})
       .catch((error) => {
-        console.log(error)
+        console.log(error);
         navigate("/error");
       });
   };
+
+  const handleToggle = () => {
+    dispatch(toggleGptBtn())
+  }
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -56,18 +62,16 @@ export default function NetflixNavbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
-        {/* Left: Netflix Logo */}
         <a href="#">
-          <img
-            src={logo}
-            alt="Netflix Logo"
-            className="h-8 w-auto"
-          />
+          <img src={logo} alt="Netflix Logo" className="h-8 w-auto" />
         </a>
-
-        {/* Right: User Avatar + Sign Out */}
+        
         {user && (
           <div className="flex items-center gap-4">
+            <button onClick={handleToggle} className="bg-gradient-to-r from-purple-600 to-blue-500 text-white px-4 py-1.5 rounded-md font-medium text-sm shadow-md transition-all duration-300 hover:from-purple-700 hover:to-blue-600 hover:scale-105">
+              GPT Search
+            </button>
+
             <img
               src={user?.photoURL || "/userLogo.png"}
               alt="User"

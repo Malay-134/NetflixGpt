@@ -2,7 +2,7 @@ import { bgImg } from "../utils/constants";
 
 const Header = () => {
   return (
-    <div className="absolute inset-0">
+    <div className="absolute inset-0 -z-20">
       <img
         src={bgImg}
         alt="Netflix background"

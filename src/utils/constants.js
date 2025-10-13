@@ -9,9 +9,10 @@ export const API_OPTIONS = {
   method: "GET",
   headers: {
     accept: "application/json",
-    Authorization:
-      "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI0Njg1OGEyZjQ5NTFmYTgzMjU3ZTE1ZmU5N2Q5MTcwYiIsIm5iZiI6MTc1OTk5MjI3Ni41NjMsInN1YiI6IjY4ZTc1OWQ0ZmQwMzE4NjJkZDVmNjExOCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.UJILCQbM_x9r_jrCEddx-GuaWmkT3A6QAn4chGLRJ3E",
+    Authorization: "Bearer " + process.env.REACT_APP_TMDB_KEY,
   },
 };
 
 export const IMG_CDN = "https://image.tmdb.org/t/p/w500/";
+
+export const OPENAI_KEY = process.env.REACT_APP_OPENAI_KEY;
